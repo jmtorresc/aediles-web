@@ -1,0 +1,23 @@
+/* Ajustes globales de Aediles sobre Vuetify (Material Design 3). */
+:root {
+  --aediles-radius: 12px;
+}
+html, body, .v-application {
+  font-family: system-ui, -apple-system, "Cantarell", "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+.text-pre-wrap { white-space: pre-wrap; }
+.markdown :is(p, ul, ol, pre, blockquote) { margin: 0 0 .6em; }
+.markdown :is(ul, ol) { padding-left: 1.4em; }
+.markdown pre, .markdown code { font-family: ui-monospace, "Cascadia Code", "Source Code Pro", monospace; font-size: .9em; }
+.markdown pre { padding: .6em .8em; border-radius: 8px; background: rgba(var(--v-theme-on-surface), .06); overflow-x: auto; }
+.markdown a { color: rgb(var(--v-theme-primary)); }
+.markdown blockquote { border-left: 3px solid rgba(var(--v-theme-on-surface), .2); padding-left: .8em; color: rgba(var(--v-theme-on-surface), .75); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+/*
+ * Los subtítulos de las tarjetas de Vuetify se cortan en una línea con puntos suspensivos; aquí
+ * son explicaciones (cómo funciona un diálogo, qué hace un recordatorio) y se cortaban sobre todo
+ * en inglés y en el móvil: se parten en varias líneas.
+ */
+.v-card-subtitle { white-space: normal; overflow-wrap: anywhere; }

@@ -1,0 +1,3 @@
+# Aediles no es un sitio para buscadores ni para recolectores: nada se indexa ni se rastrea
+User-agent: *
+Disallow: /

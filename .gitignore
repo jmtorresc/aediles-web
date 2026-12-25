@@ -1,0 +1,29 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+# Sesión que guardan las pruebas e2e (cookies de la cuenta de demostración)
+playwright/.auth/
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Secretos y claves: nunca en el repositorio
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+!**/debug.keystore.example
+
+# Editores y sistema
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

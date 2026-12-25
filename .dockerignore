@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+test-results
+playwright-report
+playwright
+# Las pruebas no forman parte de la imagen
+e2e
+playwright.config.ts
+.env*
