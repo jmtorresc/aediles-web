@@ -18,6 +18,15 @@ export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_V
 
 export const RELEASES: Release[] = [
   {
+    version: '0.16.0',
+    date: '2026-12-25',
+    title: { es: 'Borrar tus datos', en: 'Erase your data' },
+    notes: {
+      es: ['En Ajustes puedes borrar todo tu contenido y conservar la cuenta, que queda como recién creada.'],
+      en: ['In Settings you can erase all your content and keep the account, which is left as if it were new.'],
+    },
+  },
+  {
     version: '0.15.1',
     date: '2026-12-25',
     title: { es: 'Código abierto', en: 'Open source' },

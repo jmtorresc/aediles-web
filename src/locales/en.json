@@ -396,6 +396,7 @@
     "security": "Password, two-step verification and passkeys",
     "securityHint": "Managed on your account security page.",
     "deleteAccount": "Delete account",
+    "eraseData": "Erase my data",
     "saved": "Preferences saved",
     "timezone": "Time zone",
     "platforms": {

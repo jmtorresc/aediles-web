@@ -198,6 +198,7 @@ async function closeOthers(): Promise<void> {
     <v-card class="mb-6" :title="$t('settings.security')" :subtitle="$t('settings.securityHint')">
       <v-card-actions>
         <v-btn :href="`${config.apiUrl}/cuenta`" target="_blank" rel="noopener" :append-icon="mdiOpenInNew" variant="tonal" class="text-none">{{ $t('nav.account') }}</v-btn>
+        <v-btn :href="`${config.apiUrl}/cuenta#borrar-datos`" target="_blank" rel="noopener" :append-icon="mdiOpenInNew" variant="text" color="error" class="text-none">{{ $t('settings.eraseData') }}</v-btn>
         <v-btn :href="`${config.apiUrl}/cuenta#eliminar-cuenta`" target="_blank" rel="noopener" :append-icon="mdiOpenInNew" variant="text" color="error" class="text-none">{{ $t('settings.deleteAccount') }}</v-btn>
       </v-card-actions>
     </v-card>
