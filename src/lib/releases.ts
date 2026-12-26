@@ -18,6 +18,15 @@ export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_V
 
 export const RELEASES: Release[] = [
   {
+    version: '0.16.1',
+    date: '2026-12-26',
+    title: { es: 'Icono nuevo', en: 'New icon' },
+    notes: {
+      es: ['Aediles estrena emblema: un edil romano con su tablero, en bronce y verde.'],
+      en: ['Aediles has a new emblem: a Roman aedile with his board, in bronze and green.'],
+    },
+  },
+  {
     version: '0.16.0',
     date: '2026-12-25',
     title: { es: 'Borrar tus datos', en: 'Erase your data' },
