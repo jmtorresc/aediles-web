@@ -7,7 +7,7 @@ import AppLogo from '@/components/common/AppLogo.vue'
 
 const auth = useAuthStore()
 const route = useRoute()
-const returnTo = computed(() => (typeof route.query.redirect === 'string' && route.query.redirect.startsWith('/') ? route.query.redirect : '/'))
+const returnTo = computed(() => (typeof route.query.redirect === 'string' && /^\/(?![/\\])/.test(route.query.redirect) ? route.query.redirect : '/'))
 // «Crear una cuenta» solo si el servidor admite altas; hasta saberlo no se enseña nada
 const registration = ref<'loading' | 'open' | 'closed'>('loading')
 // Términos de uso y política de privacidad del servidor, si los publica

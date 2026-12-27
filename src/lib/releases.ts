@@ -18,6 +18,21 @@ export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_V
 
 export const RELEASES: Release[] = [
   {
+    version: '0.16.2',
+    date: '2026-12-27',
+    title: { es: 'Correcciones de seguridad', en: 'Security fixes' },
+    notes: {
+      es: [
+        'Cerrar sesión termina siempre, aunque falle la red, y borra los borradores guardados en el navegador.',
+        'Los adjuntos de tipo enlace muestran el dominio al que llevan.',
+      ],
+      en: [
+        'Signing out always completes, even if the network fails, and clears the drafts saved in the browser.',
+        'Link attachments show the domain they lead to.',
+      ],
+    },
+  },
+  {
     version: '0.16.1',
     date: '2026-12-26',
     title: { es: 'Icono nuevo', en: 'New icon' },

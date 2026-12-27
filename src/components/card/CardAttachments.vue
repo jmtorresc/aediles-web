@@ -22,6 +22,15 @@ const replica = useReplicaStore()
 const moderation = useModerationStore()
 // Denunciar: los adjuntos que ha subido otra persona
 const canReport = (a: Attachment) => moderation.available && a.user_id !== replica.me?.id
+/** Dominio de un enlace, o nada si no es una dirección http(s). */
+function linkHost(url: string | null | undefined): string {
+  try {
+    const parsed = new URL(url ?? '')
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.hostname : ''
+  } catch {
+    return ''
+  }
+}
 const canRemove = (a: Attachment) => props.editable && (props.admin || a.user_id === replica.me?.id)
 
 async function remove(a: Attachment): Promise<void> {
@@ -73,6 +82,8 @@ defineExpose({ upload })
       <div class="flex-grow-1 min-w-0">
         <a :href="a.type === 'link' ? a.url ?? '#' : a.download_url ?? '#'" target="_blank" rel="noopener noreferrer" class="font-weight-medium text-truncate d-block">{{ a.name }}</a>
         <div class="text-body-small text-medium-emphasis">
+          <!-- El nombre de un enlace lo elige quien lo crea: se enseña adónde lleva -->
+          <template v-if="a.type === 'link' && linkHost(a.url)">{{ linkHost(a.url) }} · </template>
           {{ a.created_at ? d(new Date(a.created_at), 'long') : '' }}
           <template v-if="editable && a.thumbnail_url"> · <a href="#" @click.prevent="toggleCover(a)">{{ card.cover?.attachment_id === a.id ? $t('card.removeCover') : $t('card.makeCover') }}</a></template>
         </div>

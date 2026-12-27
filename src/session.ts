@@ -72,6 +72,10 @@ async function start(): Promise<void> {
 
 function expireSession(): void {
   stop()
+  // La sesión se ha cerrado desde fuera (otro dispositivo, cambio de contraseña): lo que la
+  // cuenta dejó en el navegador se va con ella
+  clearDrafts()
+  clearBoardPrefs()
   const here = window.location.pathname + window.location.search
   window.location.assign(`/bienvenida?redirect=${encodeURIComponent(here)}`)
 }
@@ -79,7 +83,10 @@ function expireSession(): void {
 export async function endSession(): Promise<void> {
   const auth = useAuthStore()
   ending = true
-  await auth.logout(() => api('/me/devices/current', { method: 'DELETE' }))
+  // Si la API no responde (sin red, límite de peticiones), la sesión se cierra igual en este
+  // navegador: los tokens ya se han olvidado y /salir cierra la de la cuenta. Quedarse a medias
+  // dejaría los datos en pantalla y la sesión del servidor abierta, sin forma de repetirlo.
+  await auth.logout(() => api('/me/devices/current', { method: 'DELETE' })).catch(() => {})
   stop()
   // Los borradores de comentarios son de esta cuenta: no se quedan en el navegador
   clearDrafts()
