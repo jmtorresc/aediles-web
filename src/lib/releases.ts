@@ -18,6 +18,15 @@ export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_V
 
 export const RELEASES: Release[] = [
   {
+    version: '0.17.0',
+    date: '2026-12-31',
+    title: { es: 'Descartar avisos', en: 'Dismiss notifications' },
+    notes: {
+      es: ['Los avisos se pueden descartar, de uno en uno o todos a la vez, para que dejen de aparecer en todos tus dispositivos.'],
+      en: ['Notifications can be dismissed, one by one or all at once, so they no longer appear on any of your devices.'],
+    },
+  },
+  {
     version: '0.16.2',
     date: '2026-12-27',
     title: { es: 'Correcciones de seguridad', en: 'Security fixes' },

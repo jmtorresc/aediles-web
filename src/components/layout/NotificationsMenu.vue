@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { mdiAlarmSnooze, mdiBellOutline, mdiBullhornOutline, mdiCheck, mdiCheckAll, mdiClose } from '@mdi/js'
+import { mdiAlarmSnooze, mdiBellOutline, mdiBullhornOutline, mdiCheck, mdiCheckAll, mdiClose, mdiDeleteOutline } from '@mdi/js'
 import { api, ApiError } from '@/api/http'
 import type { AppNotification } from '@/api/types'
 import { useReplicaStore } from '@/stores/replica'
@@ -13,6 +13,7 @@ import { useClock } from '@/composables/useClock'
 import { invitationState } from '@/lib/invitations'
 import { remindAgain, snoozeDue } from '@/lib/snooze'
 import UserAvatar from '@/components/common/UserAvatar.vue'
+import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 
 const replica = useReplicaStore()
 const router = useRouter()
@@ -23,6 +24,7 @@ const ui = useUiStore()
 const now = useClock()
 const menu = ref(false)
 const answering = ref<string | null>(null)
+const dismissingAll = ref(false)
 const items = computed(() => Object.values(replica.notifications).sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 30))
 
 function text(n: AppNotification): string {
@@ -110,6 +112,34 @@ async function markAll(): Promise<void> {
   for (const n of Object.values(replica.notifications)) if (!n.read_at) replica.notifications[n.id] = { ...n, read_at: now }
   await api('/notifications/read', { method: 'POST' })
 }
+
+/**
+ * Descarta un aviso: desaparece al instante y, si el servidor no lo borra, vuelve a la lista. Un
+ * 404 significa que ya no existía (descartado desde otro dispositivo), así que no se restaura.
+ */
+async function dismiss(n: AppNotification): Promise<void> {
+  delete replica.notifications[n.id]
+  try {
+    await api(`/notifications/${n.id}`, { method: 'DELETE' })
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return
+    replica.notifications[n.id] = n
+    ui.error(error instanceof ApiError ? error.message : t('errors.generic'))
+  }
+}
+
+/** Descarta todos los avisos de la cuenta, también los que no caben en la lista. */
+async function dismissAll(): Promise<void> {
+  const previous = { ...replica.notifications }
+  replica.notifications = {}
+  try {
+    await api('/notifications', { method: 'DELETE' })
+  } catch (error) {
+    // Los que hayan llegado mientras tanto se conservan junto a los restaurados.
+    replica.notifications = { ...previous, ...replica.notifications }
+    ui.error(error instanceof ApiError ? error.message : t('errors.generic'))
+  }
+}
 </script>
 
 <template>
@@ -126,6 +156,7 @@ async function markAll(): Promise<void> {
         {{ $t('notifications.title') }}
         <v-spacer />
         <v-btn v-if="replica.unreadCount" size="small" variant="text" :prepend-icon="mdiCheckAll" @click="markAll">{{ $t('notifications.markAll') }}</v-btn>
+        <v-btn v-if="items.length" size="small" variant="text" :prepend-icon="mdiDeleteOutline" @click="dismissingAll = true">{{ $t('notifications.dismissAll') }}</v-btn>
       </v-card-title>
       <v-list v-if="items.length" role="menu" lines="two" max-height="460" class="overflow-y-auto">
         <template v-for="n in items" :key="n.id">
@@ -136,6 +167,11 @@ async function markAll(): Promise<void> {
             </template>
             <v-list-item-title class="text-wrap">{{ text(n) }}</v-list-item-title>
             <v-list-item-subtitle :class="{ announcement: n.announcement }">{{ subtitle(n) }}</v-list-item-subtitle>
+            <template #append>
+              <v-btn icon size="x-small" variant="text" class="ml-1" :aria-label="$t('notifications.dismiss')" :title="$t('notifications.dismiss')" @click.stop="dismiss(n)">
+                <v-icon :icon="mdiClose" />
+              </v-btn>
+            </template>
           </v-list-item>
           <div v-if="actionable(n)" class="d-flex ga-1 pl-16 pb-2" :class="{ unread: !n.read_at }">
             <v-btn role="menuitem" size="small" variant="tonal" class="text-none" :prepend-icon="mdiCheck" @click="complete(n)">{{ $t('notifications.complete') }}</v-btn>
@@ -160,6 +196,10 @@ async function markAll(): Promise<void> {
         </template>
       </v-list>
       <v-card-text v-else class="text-medium-emphasis">{{ $t('notifications.empty') }}</v-card-text>
+      <ConfirmDialog
+        v-model="dismissingAll" :title="$t('notifications.dismissAllTitle')" :text="$t('notifications.dismissAllText')" :confirm-label="$t('notifications.dismissAll')"
+        @confirm="dismissAll"
+      />
     </v-card>
   </v-menu>
 </template>
