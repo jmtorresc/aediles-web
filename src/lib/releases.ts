@@ -18,6 +18,15 @@ export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_V
 
 export const RELEASES: Release[] = [
   {
+    version: '0.17.1',
+    date: '2027-01-01',
+    title: { es: 'Página 404 nueva', en: 'New 404 page' },
+    notes: {
+      es: ['Las direcciones que no existen tienen ahora su propia página: el edil busca la tarjeta perdida y te da una excusa.'],
+      en: ['Addresses that do not exist now have their own page: the aedile looks for the lost card and gives you an excuse.'],
+    },
+  },
+  {
     version: '0.17.0',
     date: '2026-12-31',
     title: { es: 'Descartar avisos', en: 'Dismiss notifications' },

@@ -1113,5 +1113,22 @@
     "notice": "Library notices (NOTICE)",
     "textOf": "Licence of {name}",
     "noticeOf": "Notices of {name}"
+  },
+  "notFound": {
+    "numeral": "404, in today's numbers",
+    "title": "This page is not on any board",
+    "todo": "To do",
+    "doing": "In progress",
+    "done": "Done",
+    "home": "Go to my boards",
+    "another": "Another excuse",
+    "excuses": {
+      "0": "The aedile searched the forum, the baths and under his toga. Nothing.",
+      "1": "Someone moved it to “Done” in the 1st century and there it stayed.",
+      "2": "All roads lead to Rome. Not this one.",
+      "3": "The barbarians archived it. It is always the barbarians.",
+      "4": "Errare humanum est; so is mistyping an address.",
+      "5": "The praetor's dog ate it. Cave canem."
+    }
   }
 }

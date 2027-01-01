@@ -1113,5 +1113,22 @@
     "notice": "Avisos de la biblioteca (NOTICE)",
     "textOf": "Licencia de {name}",
     "noticeOf": "Avisos de {name}"
+  },
+  "notFound": {
+    "numeral": "404, en números de los de ahora",
+    "title": "Esta página no está en ningún tablero",
+    "todo": "Pendiente",
+    "doing": "En proceso",
+    "done": "Hecho",
+    "home": "Ir a mis tableros",
+    "another": "Otra excusa",
+    "excuses": {
+      "0": "El edil ha buscado en el foro, en las termas y debajo de la toga. Nada.",
+      "1": "Alguien la movió a «Hecho» en el siglo I y allí se quedó.",
+      "2": "Todos los caminos llevan a Roma. Este no.",
+      "3": "La archivaron los bárbaros. Siempre son los bárbaros.",
+      "4": "Errare humanum est; escribir mal una dirección, también.",
+      "5": "Se la comió el perro del pretor. Cave canem."
+    }
   }
 }
