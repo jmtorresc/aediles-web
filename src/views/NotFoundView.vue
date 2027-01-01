@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Página 404: un tablero al que se le ha caído una tarjeta, con el edil buscándola. El dibujo
+// Página 404: un tablero al que se le ha caído una tarjeta, con el emblema al lado. El dibujo
 // es decorativo (aria-hidden); lo que se lee es el título, la excusa y las dos acciones.
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
