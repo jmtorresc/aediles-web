@@ -6,9 +6,9 @@ Aediles es un gestor de tareas en tableros, para una persona o un equipo. Tiene 
 
 ## Desarrollo
 
-Para desarrollar hace falta un servidor de Aediles. Con el repositorio del servidor, esta carpeta se clona dentro de él con el nombre `Web` y lo que sigue funciona tal cual; las rutas `../Api` de este documento se refieren a ese repositorio.
+Este es uno de los cuatro repositorios de Aediles: el del servidor (API, despliegue y documentación, no público) y uno por aplicación. Para desarrollar, este se clona dentro del repositorio del servidor con el nombre `Web`, junto a `Desktop` y `Android`. Las rutas `docs/…`, `Api/…`, `Desktop/…` y `Android/…` que aparecen en este documento y en los comentarios del código se refieren a esa disposición: `docs/` y `Api/` son del servidor, y las otras dos, de las demás aplicaciones. Los cambios de esta aplicación se confirman, se etiquetan (`web-vX.Y.Z`) y se suben aquí.
 
-El servicio `web` del `docker-compose` de la raíz instala las dependencias y arranca Vite en http://localhost:5173. Para ejecutar las herramientas sin Node en el equipo, usa un contenedor `node:26-alpine` con la carpeta montada.
+El servicio `web` del `docker-compose` del servidor instala las dependencias y arranca Vite en http://localhost:5173. Para ejecutar las herramientas sin Node en el equipo, usa un contenedor `node:26-alpine` con la carpeta montada.
 
 | Orden | Qué hace |
 |---|---|
@@ -56,12 +56,26 @@ Las bibliotecas que van en la compilación piden que su aviso de copyright y el 
 ## Producción
 
 ```bash
-docker build -t aediles-web Web
+docker build -t aediles-web .
 docker run -p 8080:8080 -e AEDILES_API_URL=https://api.ejemplo.org -e AEDILES_WS_URL=wss://ws.ejemplo.org \
   -e AEDILES_CLIENT_ID=<id del cliente OAuth web> aediles-web
 ```
 
 La imagen (nginx sin *root*) sirve la compilación y genera `/config.js` al arrancar, así que la misma imagen vale para cualquier entorno. Envía una CSP estricta: los estilos de Vuetify llevan un *nonce* distinto en cada respuesta y no hay scripts en línea. Los tokens viven solo en memoria; al recargar, la aplicación los pide de nuevo en silencio a la sesión del servidor de autorización.
+
+## Publicar una versión
+
+1. Añade la versión, con su fecha y sus novedades en español y en inglés, al principio de `RELEASES` en `src/lib/releases.ts`: es lo que muestra **Novedades**.
+2. Sube la versión con `npm version X.Y.Z --no-git-tag-version` (cambia `package.json` y `package-lock.json`).
+3. Pasa `npm run lint`, `npm run type-check`, `npm run test:unit -- --run` y `npm run build`.
+4. Commit, etiqueta y subida, en este repositorio:
+
+```bash
+git tag -a web-vX.Y.Z -m "Aediles Web X.Y.Z"
+git push origin main web-vX.Y.Z
+```
+
+5. En el servidor, `git -C Web pull` y reconstruir la imagen (docs/despliegue.md, «Actualizar»). Si la versión usa algo nuevo de la API, el servidor se actualiza a la vez.
 
 ## Licencia
 
