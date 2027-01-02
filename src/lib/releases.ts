@@ -18,6 +18,15 @@ export const APP_VERSION: string = typeof __APP_VERSION__ === 'string' ? __APP_V
 
 export const RELEASES: Release[] = [
   {
+    version: '0.17.4',
+    date: '2027-01-02',
+    title: { es: 'El mismo icono en todos los tamaños', en: 'The same icon at every size' },
+    notes: {
+      es: ['El emblema se ve con su dibujo completo también en los tamaños pequeños.'],
+      en: ['The emblem now shows its full drawing at small sizes too.'],
+    },
+  },
+  {
     version: '0.17.3',
     date: '2027-01-02',
     title: { es: 'Icono nuevo', en: 'New icon' },
